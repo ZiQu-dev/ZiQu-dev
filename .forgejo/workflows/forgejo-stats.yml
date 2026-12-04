@@ -4,7 +4,7 @@ name: Forgejo stats
 # so the committed SVG reaches the GitHub profile via the mirror.
 on:
   schedule:
-    - cron: "30 */6 * * *"
+    - cron: "30 */3 * * *"
   workflow_dispatch:
 
 jobs:

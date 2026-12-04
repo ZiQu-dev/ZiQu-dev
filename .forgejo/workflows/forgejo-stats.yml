@@ -7,6 +7,10 @@ on:
     - cron: "30 */3 * * *"
   workflow_dispatch:
 
+concurrency:
+  group: forgejo-stats
+  cancel-in-progress: false
+
 jobs:
   stats:
     runs-on: ubuntu-latest  # shortcut: assumes your runner has this label, rename to your runner's label
@@ -24,4 +28,8 @@ jobs:
           git config user.name "forgejo-stats"
           git config user.email "stats@localhost"
           git add contributions-2d.svg contributions-3d.svg stats-card.svg
-          git diff --cached --quiet || (git commit -m "chore: update contribution charts" && git push)
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update contribution charts"
+            git pull --rebase -X theirs origin main
+            git push
+          fi
